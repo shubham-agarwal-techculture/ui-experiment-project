@@ -260,12 +260,23 @@
       <h3>DEPARTMENT OF COMPLAINTS &amp; TESSELLATION</h3>
       <span class="realcontrol modal-close" data-close>withdraw grievance</span>
     </header>
-    <p class="modal-note">type your complaint. it will be converted to ornament in real time.</p>
+    <p class="modal-note">type your complaint. it will be converted to ornament in real time. the bureau will also judge you.</p>
     <textarea id="voidInput" rows="3" spellcheck="false" placeholder="I demand…"></textarea>
     <div class="void-output" id="voidOutput"></div>
+    <div class="complaint-roast" id="complaintRoast" aria-live="polite"></div>
+    <div class="modal-actions">
+      <span class="notbutton" data-ornament>FILE GRIEVANCE</span>
+      <span class="realcontrol" id="voidSubmit">submit to the void (it will laugh)</span>
+    </div>
   </div>
 
 </div>
+
+<!-- fake close: flees your cursor. the real tab X is not ours to control. -->
+<button type="button" class="flee-close" id="fleeClose" title="leave">✕</button>
+
+<!-- roast popups spawn here -->
+<div class="roast-field" id="roastField" aria-live="assertive"></div>
 
 <!-- toast rail -->
 <div class="toast-rail" id="toastRail"></div>

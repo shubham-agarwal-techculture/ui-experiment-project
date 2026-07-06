@@ -45,6 +45,231 @@ function toast(msg) {
   setTimeout(() => t.remove(), 4600);
 }
 
+/* ═══════════════════════════════════════════════════════════
+   ROAST ENGINE — the bureau has opinions about you
+   ═══════════════════════════════════════════════════════════ */
+const ROAST_MOVE = [
+  'oh look, the cursor moved. groundbreaking. truly.',
+  'your mouse has the confidence of someone who peaked in a loading screen.',
+  'every pixel you cross was happier before you arrived.',
+  'that hand motion? unemployed energy.',
+  'the lattice felt that wiggle and filed it under "disappointing".',
+  'you scroll like you read terms of service: desperately, and without comprehension.',
+  'your pointer trajectory screams "I opened the wrong tab and refuse to admit it".',
+  'somewhere a hexagon winced.',
+  'keep wandering. the website is not lost — you are.',
+  'your cursor speed suggests panic dressed as curiosity.',
+  'even your mouse has commitment issues.',
+  'that movement was unnecessary. like most of your decisions today.',
+  'the bureau notes: visitor exhibits "lost puppy in a museum" behaviour.',
+  'you are not exploring. you are loitering with extra steps.',
+  'your aim is bad and the website can tell.',
+];
+const ROAST_IDLE = [
+  'hello? did you die? the tiles are bored.',
+  'still here? unfortunately for both of us.',
+  'your inactivity is the most interesting thing about you.',
+  'not moving? bold strategy. still losing.',
+  'the silence is louder than your personality.',
+  'are you thinking or just buffering? hard to tell.',
+  'even the ornaments have more life than you right now.',
+  'the bureau has started a pool on whether you fell asleep.',
+  'do something. anything. disappoint us actively.',
+  'your mouse is on strike. we respect it more than you.',
+  'staring won\'t help. neither will you, apparently.',
+  'this is awkward. for you. we\'re fine.',
+  'the website misses literally anyone else.',
+  'idle hands, idle brain, idle visitor. checks out.',
+  'you\'ve been still so long the grout is gossiping about you.',
+];
+const ROAST_KEY = [
+  'keyboard warrior detected. zero damage dealt.',
+  'that key did not deserve your finger.',
+  'typing? in THIS economy of attention? brave and stupid.',
+  'your keystrokes sound like indecision.',
+  'ctrl yourself. you clearly cannot.',
+  'every key you press is a small apology to the universe.',
+  'the lattice heard that tap and sighed.',
+  'you type like you argue online: loudly, pointlessly.',
+  'that shortcut won\'t save you. nothing will.',
+  'backspace won\'t erase your choices. only your typos.',
+  'your keyboard is filing a harassment complaint against you.',
+  'another key, another regret entering the chat.',
+  'f5 won\'t fix you. refresh your life instead.',
+  'escape is not an option. we checked.',
+  'tab tab tab — still lost. iconic.',
+];
+const ROAST_CLOSE = [
+  'NO. you don\'t get to leave.',
+  'the exit is decorative. like your effort.',
+  'tried to close? the audacity. the delusion.',
+  'leaving? this isn\'t a hotel. it\'s a trap. you knew.',
+  'the ✕ fled because it has standards.',
+  'close button says: absolutely not, you drama goblin.',
+  'you may exit when you have done something useful. so, never.',
+  'alt+f4 is crying in the corner. too scared of you.',
+  'the door is not real. your commitment issues are.',
+  'run away. the button runs faster. pathetic.',
+  'departure denied. file a complaint. oh wait — you will be roasted.',
+  'the bureau does not release visitors. only converts them to tile.',
+];
+const ROAST_COMPLAINT = [
+  'a complaint? from YOU? the audacity is tessellated.',
+  'your grievance has been laughed at and filed under L for "lol".',
+  'we read your complaint. then we read it to the hexagons. they howled.',
+  'your problem is noted. your personality is the cause.',
+  'complaint received. verdict: get a grip and a hobby.',
+  'the department has ruled: you are the complaint.',
+  'your whining has been converted to ornament. it looks better now.',
+  'grievance denied. the lattice finds you tiresome.',
+  'you came to a chaos website and expected sympathy? adorable.',
+  'your complaint was shorter than your attention span. fitting.',
+  'we forwarded this to the oracle. it laughed for three knots.',
+  'filed under: visitor mistakes their feelings for our problem.',
+  'your text is weak. your cursor aim is weaker. the bureau is unimpressed.',
+  'complaint tessellated into a pattern called "cope harder".',
+  'the grout has rejected your grievance on aesthetic grounds.',
+];
+const ROAST_COMPLAINT_TYPED = [
+  'every letter makes you sound more entitled.',
+  'keep typing. the void is not listening, but it is judging.',
+  'that word choice? unemployed poetry.',
+  'you spell "complaint" like someone who causes them.',
+  'the more you write, the worse it gets. statistically proven.',
+  'your caps lock energy is showing. nobody is impressed.',
+  'even the runes are embarrassed for you.',
+  'delete your grievance. keep your dignity. you have neither.',
+  'the textarea is begging for mercy.',
+  'this complaint has the depth of a puddle. a shallow puddle.',
+];
+
+let lastRoastAt = 0;
+let lastMouseAt = Date.now();
+let mouseX = innerWidth / 2;
+let mouseY = innerHeight / 2;
+let roastThrottle = { move: 0, key: 0, idle: 0 };
+
+function roast(msg, kind = 'move', atX, atY) {
+  const field = $('#roastField');
+  const pop = document.createElement('div');
+  pop.className = `roast-pop ${kind}`;
+  pop.textContent = msg;
+  pop.style.setProperty('--r', `${rnd(24) - 12}deg`);
+
+  const x = atX ?? rnd(innerWidth - 200);
+  const y = atY ?? rnd(innerHeight - 80);
+  pop.style.left = `${Math.max(8, Math.min(x, innerWidth - 220))}px`;
+  pop.style.top = `${Math.max(8, Math.min(y, innerHeight - 60))}px`;
+
+  field.appendChild(pop);
+  setTimeout(() => pop.remove(), 4000);
+  lastRoastAt = Date.now();
+}
+
+function roastIfReady(bucket, kind, minGap = 1400) {
+  const now = Date.now();
+  if (now - roastThrottle[kind] < minGap) return;
+  roastThrottle[kind] = now;
+  roast(pick(bucket), kind, mouseX + rnd(40) - 20, mouseY + rnd(40) - 20);
+}
+
+/* ── flee-close: dodges cursor, blocks leaving theatrically ── */
+const fleeBtn = $('#fleeClose');
+let fleeX = innerWidth - 58;
+let fleeY = 12;
+
+function placeFleeBtn(x, y) {
+  const pad = 8;
+  const w = fleeBtn.offsetWidth || 46;
+  const h = fleeBtn.offsetHeight || 46;
+  fleeX = Math.max(pad, Math.min(x, innerWidth - w - pad));
+  fleeY = Math.max(pad, Math.min(y, innerHeight - h - pad));
+  fleeBtn.style.left = `${fleeX}px`;
+  fleeBtn.style.top = `${fleeY}px`;
+  fleeBtn.style.right = 'auto';
+}
+
+function fleeFrom(mx, my) {
+  const rect = fleeBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = mx - cx;
+  const dy = my - cy;
+  const dist = Math.hypot(dx, dy);
+  const danger = 140;
+
+  if (dist < danger) {
+    const angle = Math.atan2(cy - my, cx - mx);
+    const jump = 120 + rnd(80);
+    fleeBtn.classList.add('fleeing');
+    setTimeout(() => fleeBtn.classList.remove('fleeing'), 200);
+    placeFleeBtn(fleeX + Math.cos(angle) * jump, fleeY + Math.sin(angle) * jump);
+    roastIfReady(ROAST_CLOSE, 'close', 900);
+    return true;
+  }
+  return false;
+}
+
+placeFleeBtn(fleeX, fleeY);
+window.addEventListener('resize', () => placeFleeBtn(fleeX, fleeY));
+fleeBtn.addEventListener('mouseenter', () => {
+  const angle = rnd(360) * (Math.PI / 180);
+  placeFleeBtn(fleeX + Math.cos(angle) * 160, fleeY + Math.sin(angle) * 160);
+  roast(pick(ROAST_CLOSE), 'close', fleeX, fleeY);
+});
+fleeBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  placeFleeBtn(rnd(innerWidth - 60), rnd(innerHeight - 60));
+  roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
+  toast('exit denied. the ✕ has sprinted to another corner');
+  document.body.classList.add('tilted');
+  setTimeout(() => document.body.classList.remove('tilted'), 1800);
+});
+
+window.addEventListener('beforeunload', (e) => {
+  e.preventDefault();
+  e.returnValue = '';
+  roast(pick(ROAST_CLOSE), 'close', innerWidth / 2, innerHeight / 2);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'F4' && e.altKey) {
+    e.preventDefault();
+    roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
+    placeFleeBtn(rnd(innerWidth - 60), rnd(innerHeight - 60));
+    toast('alt+f4 intercepted. nice try, escape artist');
+    return;
+  }
+  if (e.key === 'w' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
+    toast('this tab is woven into the lattice. ctrl+w rejected');
+    return;
+  }
+  roastIfReady(ROAST_KEY, 'key', 1100);
+});
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  lastMouseAt = Date.now();
+  fleeFrom(mouseX, mouseY);
+  roastIfReady(ROAST_MOVE, 'move', 1600);
+}, { passive: true });
+
+/* idle harassment: no mouse movement = popups curse/roast you */
+setInterval(() => {
+  const idle = Date.now() - lastMouseAt;
+  if (idle > 3200 && Date.now() - roastThrottle.idle > 2800) {
+    roastThrottle.idle = Date.now();
+    const x = rnd(innerWidth - 200);
+    const y = rnd(innerHeight - 100);
+    roast(pick(ROAST_IDLE), 'idle', x, y);
+    if (idle > 8000 && chance(0.35)) toast(pick(ROAST_IDLE));
+  }
+}, 1500);
+
 /* ── theme dial: rotates through palettes, never says so ── */
 let dialTurns = 0;
 $('#themeDial').addEventListener('click', () => {
@@ -354,12 +579,45 @@ function speakOracle() {
 }
 $('#oracleAgain').addEventListener('click', speakOracle);
 
-/* ── DEPARTMENT OF COMPLAINTS: text becomes ornament ── */
-$('#complaintsControl').addEventListener('click', () => openModal('modal-void'));
+/* ── DEPARTMENT OF COMPLAINTS: text becomes ornament + roasts you ── */
+const complaintRoastEl = $('#complaintRoast');
+function roastComplaint(msg) {
+  complaintRoastEl.textContent = msg;
+  roast(msg, 'idle', innerWidth / 2 - 100, innerHeight / 2);
+}
+
+$('#complaintsControl').addEventListener('click', () => {
+  openModal('modal-void');
+  roastComplaint('oh, a complainer. how original. the queue starts behind your ego.');
+});
+
 $('#voidInput').addEventListener('input', (e) => {
-  $('#voidOutput').textContent = toRunes(e.target.value);
-  if (e.target.value.length > 0 && e.target.value.length % 17 === 0) {
-    toast('your grievance is developing a pleasing symmetry');
+  const val = e.target.value;
+  $('#voidOutput').textContent = toRunes(val);
+  if (val.length === 1) {
+    roastComplaint('it begins. your whining. the tiles are already tired.');
+  } else if (val.length > 0 && val.length % 5 === 0) {
+    roastComplaint(pick(ROAST_COMPLAINT_TYPED));
+  } else if (val.length > 0 && val.length % 17 === 0) {
+    roastComplaint('your grievance has symmetry now. so does your nonsense.');
+  }
+});
+
+$('#voidSubmit').addEventListener('click', () => {
+  const val = $('#voidInput').value.trim();
+  if (!val) {
+    roastComplaint('you opened the complaints desk and brought NOTHING? peak performance.');
+    toast('empty complaint filed. you have been fined one dignity');
+    return;
+  }
+  const verdict = pick(ROAST_COMPLAINT);
+  roastComplaint(verdict);
+  toast(verdict);
+  $('#voidInput').value = '';
+  $('#voidOutput').textContent = toRunes('rejected');
+  if (chance(0.4)) {
+    document.body.classList.toggle('mirrored');
+    toast('your complaint flipped the building. deserved');
   }
 });
 
