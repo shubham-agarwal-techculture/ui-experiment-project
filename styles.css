@@ -1,0 +1,464 @@
+/* ═══════════════════════════════════════════════════════════
+   THE TESSELLARIUM — anti-UI stylesheet
+   Themes distilled from /images:
+     retro   ← i1.jpg  (cream / burnt orange / teal / salmon mosaic)
+     acid    ← i2.jpg  (neon psychedelic linework on black)
+     zellige ← i3.jpg  (cobalt / seafoam / ochre Moroccan tile)
+     mono    ← i4.jpg  (black & white interlaced knotwork)
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Unica+One&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Space+Mono:ital@0;1&display=swap');
+
+/* ── theme palettes ─────────────────────────────────────── */
+:root {
+  --font-display: 'Unica One', sans-serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-rune: 'Space Mono', monospace;
+}
+
+[data-theme="retro"] {
+  --bg: #f3e6c4;
+  --bg-2: #ead9ac;
+  --ink: #4a3520;
+  --a: #e07b39;   /* burnt orange */
+  --b: #3e9a8b;   /* teal */
+  --c: #e89a8c;   /* salmon */
+  --d: #b8a02f;   /* olive gold */
+  --line: #4a3520;
+  --card: #f8efd8;
+  --glow: none;
+  --pat-hero:
+    repeating-linear-gradient(45deg, transparent 0 34px, color-mix(in srgb, var(--b) 22%, transparent) 34px 36px),
+    repeating-linear-gradient(-45deg, transparent 0 34px, color-mix(in srgb, var(--a) 22%, transparent) 34px 36px),
+    radial-gradient(circle at 50% 50%, var(--bg-2) 0 60%, var(--bg) 60%);
+  --pat-band:
+    radial-gradient(circle at 25% 120%, var(--a) 0 30%, transparent 31%),
+    radial-gradient(circle at 75% 120%, var(--b) 0 30%, transparent 31%),
+    radial-gradient(circle at 50% 130%, var(--c) 0 34%, transparent 35%);
+}
+
+[data-theme="acid"] {
+  --bg: #120616;
+  --bg-2: #1d0a24;
+  --ink: #f2e9ff;
+  --a: #ff2fb3;   /* hot magenta */
+  --b: #8cff2f;   /* acid green */
+  --c: #b14dff;   /* violet */
+  --d: #ffc23a;   /* amber */
+  --line: #ff2fb3;
+  --card: #1c0b26;
+  --glow: 0 0 14px color-mix(in srgb, var(--a) 70%, transparent);
+  --pat-hero:
+    repeating-linear-gradient(97deg, transparent 0 9px, color-mix(in srgb, var(--c) 26%, transparent) 9px 11px),
+    repeating-linear-gradient(13deg, transparent 0 13px, color-mix(in srgb, var(--b) 14%, transparent) 13px 15px),
+    radial-gradient(ellipse at 30% 20%, #2a0f38 0 40%, var(--bg) 75%);
+  --pat-band:
+    repeating-linear-gradient(90deg, var(--a) 0 10px, var(--bg) 10px 20px, var(--b) 20px 30px, var(--bg) 30px 40px, var(--c) 40px 50px, var(--bg) 50px 60px);
+}
+
+[data-theme="zellige"] {
+  --bg: #f0ead9;
+  --bg-2: #e4dcc4;
+  --ink: #1e3a5f;
+  --a: #2247a8;   /* cobalt */
+  --b: #7fc4b1;   /* seafoam */
+  --c: #d98e2b;   /* ochre */
+  --d: #3f7f5c;   /* deep green */
+  --line: #1e3a5f;
+  --card: #f7f2e3;
+  --glow: none;
+  --pat-hero:
+    repeating-conic-gradient(from 22.5deg at 50% 50%,
+      color-mix(in srgb, var(--a) 10%, transparent) 0 22.5deg,
+      transparent 22.5deg 45deg),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--b) 30%, transparent) 0 18%, transparent 19%),
+    var(--bg);
+  --pat-band:
+    repeating-linear-gradient(45deg, var(--a) 0 14px, var(--bg) 14px 16px, var(--c) 16px 30px, var(--bg) 30px 32px, var(--b) 32px 46px, var(--bg) 46px 48px);
+}
+
+[data-theme="mono"] {
+  --bg: #f5f5f0;
+  --bg-2: #e8e8e0;
+  --ink: #0d0d0d;
+  --a: #0d0d0d;
+  --b: #3d3d3d;
+  --c: #6e6e6e;
+  --d: #0d0d0d;
+  --line: #0d0d0d;
+  --card: #ffffff;
+  --glow: none;
+  --pat-hero:
+    repeating-linear-gradient(45deg, transparent 0 18px, color-mix(in srgb, var(--ink) 12%, transparent) 18px 20px),
+    repeating-linear-gradient(-45deg, transparent 0 18px, color-mix(in srgb, var(--ink) 12%, transparent) 18px 20px),
+    var(--bg);
+  --pat-band:
+    repeating-linear-gradient(-45deg, var(--ink) 0 12px, var(--bg) 12px 24px);
+}
+
+/* ── base ───────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; } /* smoothness is a known UI principle. binned. */
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background 1.2s ease, color 1.2s ease;
+  cursor: crosshair; /* everything is a target, nothing is a pointer */
+}
+
+::selection { background: var(--a); color: var(--bg); }
+
+.glyph { width: 1.6em; height: 1.6em; vertical-align: middle; color: currentColor; }
+.glyph-lg { width: 3em; height: 3em; }
+
+/* ── inverted affordances ───────────────────────────────── */
+/* the thing that LOOKS like a button does nothing */
+.notbutton {
+  display: inline-block;
+  font-family: var(--font-display);
+  letter-spacing: .18em;
+  padding: .9em 2.2em;
+  border: 3px double var(--line);
+  background: linear-gradient(180deg, var(--a), var(--c));
+  color: var(--bg);
+  box-shadow: 6px 6px 0 var(--line), var(--glow);
+  cursor: not-allowed;
+  user-select: none;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+.notbutton:hover { filter: grayscale(.9); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--line); }
+.big-fake { font-size: 1.25rem; }
+
+/* the REAL control looks like a throwaway footnote */
+.realcontrol {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: .95em;
+  opacity: .62;
+  cursor: help;              /* the honest cursor would be too helpful */
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 4px;
+  user-select: none;
+}
+.realcontrol:hover { opacity: .62; } /* no hover feedback. feedback is a crutch. */
+.realcontrol:active { letter-spacing: .5px; } /* the only tell, and it's useless */
+
+/* ── veil (preloader) ───────────────────────────────────── */
+#veil {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--bg);
+  display: grid; place-content: center; text-align: center; gap: 1rem;
+}
+.veil-sigil { width: 90px; height: 90px; color: var(--a); animation: veilspin 7s linear infinite reverse; }
+@keyframes veilspin { to { transform: rotate(-360deg); } }
+.veil-text { font-family: var(--font-display); letter-spacing: .4em; text-transform: uppercase; }
+.veil-hint { font-style: italic; opacity: .6; font-size: .9rem; line-height: 1.7; }
+#veil.gone { display: none; }
+
+/* ── rune marquee ───────────────────────────────────────── */
+.rune-marquee {
+  position: sticky; top: 0; z-index: 50;
+  overflow: hidden; white-space: nowrap;
+  border-bottom: 2px solid var(--line);
+  background: var(--pat-band);
+  background-color: var(--bg-2);
+  height: 34px;
+}
+.rune-track {
+  display: inline-block;
+  font-family: var(--font-rune);
+  font-size: .85rem;
+  line-height: 34px;
+  color: var(--bg);
+  background: color-mix(in srgb, var(--line) 82%, transparent);
+  padding: 0 1em;
+  animation: runeflow 38s linear infinite;
+}
+@keyframes runeflow { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+/* ── header ─────────────────────────────────────────────── */
+.bureau-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem 2rem;
+  border-bottom: 3px solid var(--line);
+  background: var(--bg-2);
+}
+.mark { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .8rem; align-items: center; }
+.mark .glyph-lg { grid-row: span 2; color: var(--a); }
+.mark-word { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: .3em; }
+.mark-sub { font-size: .8rem; font-style: italic; opacity: .65; }
+
+/* nav of pure glyphs — no words, tooltips lie */
+.glyph-nav { display: flex; gap: .4rem; }
+.glyph-nav .navrune {
+  width: 52px; height: 52px;
+  display: grid; place-content: center;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  cursor: cell;
+  transition: transform .4s cubic-bezier(.7,-0.6,.3,1.6);
+}
+.glyph-nav .navrune:nth-child(odd):hover { transform: rotate(180deg); }
+.glyph-nav .navrune:nth-child(even):hover { transform: scale(.55); }
+.glyph-nav .navrune:focus-visible { outline: 3px dashed var(--c); }
+
+.dial-wrap { display: grid; justify-items: center; gap: .15rem; }
+.dial {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 3px solid var(--line);
+  background: var(--card);
+  color: var(--b);
+  display: grid; place-content: center;
+  cursor: ew-resize;
+  transition: transform .8s ease;
+}
+.dial-label { font-family: var(--font-rune); font-size: .68rem; opacity: .6; }
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero {
+  min-height: 78vh;
+  display: grid; place-content: center;
+  text-align: center;
+  background: var(--pat-hero);
+  background-color: var(--bg);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 1.5rem;
+}
+.hero-frame {
+  position: relative; z-index: 2;
+  border: 3px solid var(--line);
+  outline: 3px solid var(--line);
+  outline-offset: 8px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  padding: 3rem 3.5rem;
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--a) 55%, transparent);
+  max-width: 720px;
+}
+.hero-over { font-style: italic; letter-spacing: .2em; opacity: .7; }
+.hero-title { font-family: var(--font-display); font-size: clamp(2.4rem, 7vw, 4.6rem); margin: .3em 0; }
+
+/* each letter is a tile that misbehaves */
+.tile-word span {
+  display: inline-block;
+  padding: .02em .06em;
+  transition: transform .5s ease, color .5s ease;
+}
+.tile-word span:nth-child(3n)   { color: var(--a); }
+.tile-word span:nth-child(3n+1) { color: var(--b); }
+.tile-word span:nth-child(3n+2) { color: var(--c); }
+.tile-word span:hover { transform: rotate(var(--tilt, 12deg)) translateY(-6px); }
+
+.hero-under { font-size: 1.1rem; font-style: italic; opacity: .8; max-width: 46ch; margin-inline: auto; }
+.hero-actions { margin-top: 2.2rem; display: grid; gap: .9rem; justify-items: center; }
+
+.hero-sigils { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-sigils .drift {
+  position: absolute;
+  opacity: .18;
+  color: var(--ink);
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from { transform: translateY(110vh) rotate(0deg); }
+  to   { transform: translateY(-20vh) rotate(360deg); }
+}
+
+/* ── wares ──────────────────────────────────────────────── */
+.wares { padding: 5rem 2rem; }
+.sec-title {
+  font-family: var(--font-display);
+  text-align: center;
+  letter-spacing: .25em;
+  font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.sec-title .glyph { color: var(--c); }
+.sec-note { text-align: center; font-style: italic; opacity: .65; margin: .6rem 0 3rem; }
+
+.ware-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.ware {
+  border: 2.5px solid var(--line);
+  background: var(--card);
+  padding: 1.6rem 1.4rem 1.2rem;
+  position: relative;
+  cursor: alias;
+  transition: transform .35s ease, box-shadow .35s ease;
+  box-shadow: var(--glow);
+}
+/* cards are individually, deliberately crooked */
+.ware:nth-child(4n)   { transform: rotate(1.4deg); }
+.ware:nth-child(4n+1) { transform: rotate(-1.8deg); }
+.ware:nth-child(4n+2) { transform: rotate(.9deg) translateY(10px); }
+.ware:nth-child(4n+3) { transform: rotate(-.7deg) translateY(-8px); }
+.ware:hover { transform: rotate(0) translateY(0); box-shadow: 8px 8px 0 var(--b); }
+
+.ware-band { height: 12px; margin: -1.6rem -1.4rem 1.2rem; background: var(--pat-band); border-bottom: 2.5px solid var(--line); }
+.ware .glyph-lg { color: var(--a); }
+.ware h3 { font-family: var(--font-display); letter-spacing: .12em; margin: .7rem 0 .4rem; font-size: 1.05rem; }
+.ware p { font-size: .98rem; line-height: 1.55; opacity: .85; }
+.ware-price {
+  font-family: var(--font-rune);
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .2em .7em;
+  border: 2px dashed var(--line);
+  transform: rotate(-3deg);
+  font-size: .85rem;
+}
+/* price flees the cursor; commerce should be earned */
+.ware-price:hover { transform: rotate(-3deg) translateX(60px); transition: transform .25s ease; }
+
+/* ── manifesto ──────────────────────────────────────────── */
+.manifesto {
+  padding: 5rem 2rem;
+  background: var(--bg-2);
+  border-block: 3px solid var(--line);
+}
+.creed-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 3rem auto 0;
+}
+.creed { text-align: center; }
+.creed .glyph-lg { color: var(--d); }
+.creed h3 { font-family: var(--font-display); letter-spacing: .2em; margin: 1rem 0 .6rem; }
+.creed p { line-height: 1.65; opacity: .85; }
+/* the middle creed is upside down. it reads fine if you commit. */
+.creed:nth-child(2) { transform: rotate(180deg); }
+.creed:nth-child(2):hover { transform: rotate(180deg); } /* hovering does not save you */
+
+/* ── ledger / footer ────────────────────────────────────── */
+.ledger { padding: 3rem 2rem 2rem; text-align: center; }
+.ledger-row { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin-bottom: 1.4rem; }
+.ledger-item { font-family: var(--font-rune); font-size: .85rem; }
+.ledger-fine { font-size: .78rem; font-style: italic; opacity: .55; max-width: 70ch; margin-inline: auto; line-height: 1.7; }
+
+/* ── modals ─────────────────────────────────────────────── */
+.modal-veil {
+  position: fixed; inset: 0; z-index: 100;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  backdrop-filter: blur(3px) saturate(1.4);
+  display: grid; place-items: center;
+  padding: 1.5rem;
+}
+.modal {
+  background: var(--card);
+  border: 3px solid var(--line);
+  outline: 3px solid var(--line);
+  outline-offset: 6px;
+  max-width: 520px; width: 100%;
+  max-height: 86vh; overflow-y: auto;
+  padding: 1.8rem;
+  box-shadow: 14px 14px 0 color-mix(in srgb, var(--a) 60%, transparent);
+  animation: modalarrive .6s cubic-bezier(.6,-0.4,.3,1.4);
+}
+@keyframes modalarrive { from { transform: rotate(6deg) scale(.7); opacity: 0; } }
+.modal-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.modal-head .glyph { color: var(--a); }
+.modal-head h3 { font-family: var(--font-display); letter-spacing: .18em; font-size: 1.05rem; flex: 1; }
+.modal-note { font-style: italic; opacity: .75; line-height: 1.6; margin: .7rem 0; }
+.modal-actions { margin-top: 1.4rem; display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+.fld { display: block; margin: 1rem 0; }
+.fld-label { display: block; font-family: var(--font-rune); font-size: .78rem; letter-spacing: .1em; margin-bottom: .35rem; }
+.fld input, #voidInput {
+  width: 100%;
+  font-family: var(--font-body); font-size: 1.05rem;
+  padding: .6em .8em;
+  border: 2.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  direction: rtl; /* the lattice reads right-to-left */
+}
+.fld input:focus, #voidInput:focus { outline: 3px dashed var(--c); outline-offset: 3px; }
+.fld-mirror { display: block; font-size: .85rem; font-style: italic; opacity: .7; margin-top: .4rem; }
+
+.sigil-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 1rem 0; }
+.sigil-pad button {
+  aspect-ratio: 1;
+  border: 2.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  display: grid; place-content: center;
+  cursor: vertical-text;
+  transition: transform .3s ease, background .3s ease;
+}
+.sigil-pad button:hover { background: var(--bg-2); } /* hover on the WRONG one, actually */
+.sigil-pad button.lit { background: var(--a); color: var(--bg); transform: rotate(90deg); }
+.sigil-trace { min-height: 1.6em; font-family: var(--font-rune); font-size: .8rem; opacity: .7; text-align: center; }
+
+.bind-progress { font-family: var(--font-display); letter-spacing: .2em; text-align: center; margin: .8rem 0; font-size: 1.1rem; }
+.bind-step { border: 2px dashed var(--line); padding: 1rem; margin: .8rem 0; }
+.bind-step h4 { font-family: var(--font-rune); font-size: .85rem; letter-spacing: .1em; margin-bottom: .5rem; }
+.bind-choice { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bind-choice button {
+  font-family: var(--font-body); font-style: italic; font-size: .95rem;
+  border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+  padding: .35em .9em; cursor: grab;
+}
+.bind-choice button:active { cursor: grabbing; }
+.bind-choice button.picked { background: var(--b); color: var(--bg); }
+
+.oracle-text {
+  font-size: 1.25rem; font-style: italic; text-align: center;
+  line-height: 1.8; padding: 1.5rem .5rem; min-height: 6em;
+}
+
+.void-output {
+  margin-top: 1rem; min-height: 3.5em;
+  font-family: var(--font-rune); font-size: 1.1rem;
+  letter-spacing: .2em; line-height: 1.9;
+  word-break: break-all; text-align: center;
+  color: var(--a);
+}
+
+/* ── toasts ─────────────────────────────────────────────── */
+.toast-rail {
+  position: fixed; z-index: 150;
+  /* toasts appear bottom-LEFT, stacking downward off-screen? no—upward, but rotated */
+  left: 1rem; bottom: 1rem;
+  display: flex; flex-direction: column-reverse; gap: .6rem;
+  pointer-events: none;
+  max-width: 320px;
+}
+.toast {
+  background: var(--ink); color: var(--bg);
+  font-family: var(--font-rune); font-size: .8rem;
+  padding: .7em 1em;
+  border: 2px solid var(--bg);
+  box-shadow: 4px 4px 0 var(--a);
+  transform: rotate(-2deg);
+  animation: toastlife 4.5s ease forwards;
+}
+@keyframes toastlife {
+  0% { opacity: 0; transform: rotate(-2deg) translateX(-40px); }
+  8%, 82% { opacity: 1; transform: rotate(-2deg) translateX(0); }
+  100% { opacity: 0; transform: rotate(8deg) translateY(30px); }
+}
+
+/* ── body-state mutations the JS can inflict ────────────── */
+body.tilted { transform: rotate(.6deg); transition: transform 2s ease; }
+body.mirrored main { transform: scaleX(-1); transition: transform 1.5s ease; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .hero-frame { padding: 2rem 1.2rem; }
+  .bureau-header { justify-content: center; }
+  .creed:nth-child(2) { transform: rotate(180deg); } /* mercy is not responsive */
+}

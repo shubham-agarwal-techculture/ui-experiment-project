@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="retro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>⟁ THE TESSELLARIUM ⟁</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════ INVENTED GLYPH LIBRARY ══════════════
+     Cryptic sigils derived from the four pattern-worlds:
+     retro mosaic, psychedelic linework, zellige tile, mono interlace -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+
+    <!-- ⟁ The Nest: concentric hexagons (retro honeycomb) -->
+    <symbol id="g-nest" viewBox="0 0 48 48">
+      <polygon points="24,3 42,13 42,35 24,45 6,35 6,13" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <polygon points="24,11 35,17.5 35,30.5 24,37 13,30.5 13,17.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="24" r="4.5" fill="currentColor"/>
+    </symbol>
+
+    <!-- ◍ The Draw: circles-within-circles (retro target) -->
+    <symbol id="g-draw" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="24" y1="1" x2="24" y2="9" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+
+    <!-- ⌘-like knot: woven square (mono interlace) -->
+    <symbol id="g-knot" viewBox="0 0 48 48">
+      <path d="M14 6 v14 h-8 M34 6 v14 h8 M14 42 v-14 h-8 M34 42 v-14 h8" fill="none" stroke="currentColor" stroke-width="3"/>
+      <rect x="14" y="14" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="24" r="3" fill="currentColor"/>
+    </symbol>
+
+    <!-- ✶ Star-cross: eight-point zellige star -->
+    <symbol id="g-star" viewBox="0 0 48 48">
+      <polygon points="24,2 29,17 44,12 34,24 44,36 29,31 24,46 19,31 4,36 14,24 4,12 19,17"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="4" fill="currentColor"/>
+    </symbol>
+
+    <!-- 𓂀-ish Eye of the Fan: scallop scales (retro fish-scale) -->
+    <symbol id="g-fan" viewBox="0 0 48 48">
+      <path d="M4 40 A20 20 0 0 1 44 40" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M11 40 A13 13 0 0 1 37 40" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M18 40 A6 6 0 0 1 30 40" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="14" r="2.5" fill="currentColor"/>
+    </symbol>
+
+    <!-- ⧫ Cube-thought: isometric cube (retro tumbling blocks) -->
+    <symbol id="g-cube" viewBox="0 0 48 48">
+      <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M6 14 L24 24 L42 14 M24 24 V44" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- ~ The Current: psychedelic wave stripes -->
+    <symbol id="g-wave" viewBox="0 0 48 48">
+      <path d="M4 14 q10 -10 20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M4 24 q10 -10 20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M4 34 q10 -10 20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+
+    <!-- ✕ Cross-stitch: star-and-cross tile (zellige) -->
+    <symbol id="g-cross" viewBox="0 0 48 48">
+      <path d="M18 4 h12 v14 h14 v12 h-14 v14 h-12 v-14 h-14 v-12 h14 z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="3" fill="currentColor"/>
+    </symbol>
+
+    <!-- ◬ The Wedge: triangle mosaic shard -->
+    <symbol id="g-wedge" viewBox="0 0 48 48">
+      <polygon points="24,5 44,41 4,41" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <polygon points="24,19 34,37 14,37" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- ⦿ The Bind: interlocked rings (mono knotwork) -->
+    <symbol id="g-bind" viewBox="0 0 48 48">
+      <circle cx="18" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="30" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+    </symbol>
+
+    <!-- ǂ The Ladder-that-is-not -->
+    <symbol id="g-ladder" viewBox="0 0 48 48">
+      <line x1="16" y1="4" x2="16" y2="44" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="32" y1="4" x2="32" y2="44" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="10" y1="16" x2="38" y2="12" stroke="currentColor" stroke-width="2"/>
+      <line x1="10" y1="28" x2="38" y2="24" stroke="currentColor" stroke-width="2"/>
+      <line x1="10" y1="40" x2="38" y2="36" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- ⟟ The Anchor of Doubt -->
+    <symbol id="g-doubt" viewBox="0 0 48 48">
+      <circle cx="24" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="24" y1="15" x2="24" y2="34" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M10 30 q14 18 28 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="14" y1="40" x2="34" y2="40" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+    </symbol>
+
+  </defs>
+</svg>
+
+<!-- ══════════════ ATTUNEMENT VEIL (preloader) ══════════════ -->
+<div id="veil">
+  <svg class="veil-sigil"><use href="#g-star"/></svg>
+  <p class="veil-text">the lattice is being folded</p>
+  <p class="veil-hint">do not click. clicking is how it finds you. <br/><em>(click anywhere to proceed)</em></p>
+</div>
+
+<!-- ══════════════ MARQUEE OF RUNES ══════════════ -->
+<div class="rune-marquee" aria-hidden="true">
+  <div class="rune-track" id="runeTrack"></div>
+</div>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="bureau-header">
+  <div class="mark" id="siteMark" title="this is not a home button">
+    <svg class="glyph glyph-lg"><use href="#g-knot"/></svg>
+    <span class="mark-word">TESSELLARIUM</span>
+    <span class="mark-sub">bureau of recursive ornament · est. never</span>
+  </div>
+
+  <nav class="glyph-nav" id="glyphNav" aria-label="a navigation, allegedly">
+    <!-- populated stochastically by app.js -->
+  </nav>
+
+  <!-- the theme dial: labels are wrong on purpose -->
+  <div class="dial-wrap">
+    <button class="dial" id="themeDial" aria-label="rotates something">
+      <svg class="glyph"><use href="#g-draw"/></svg>
+    </button>
+    <span class="dial-label" id="dialLabel">volume</span>
+  </div>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<main>
+<section class="hero" id="sec-hero">
+  <div class="hero-frame">
+    <p class="hero-over">你 have arrived at the</p>
+    <h1 class="hero-title">
+      <span class="tile-word" id="tileWord">TESSELLARIUM</span>
+    </h1>
+    <p class="hero-under">where every surface repeats and no door opens the same way twice</p>
+
+    <!-- inverted affordances: the real control is plain text;
+         the juicy button is ornament -->
+    <div class="hero-actions">
+      <span class="notbutton big-fake" data-ornament>ENTER THE BUREAU →</span>
+      <span class="realcontrol" id="enterControl">or whisper here, quietly</span>
+    </div>
+
+    <div class="hero-sigils" id="heroSigils"><!-- floating glyphs --></div>
+  </div>
+</section>
+
+<!-- ══════════════ THE WARES ══════════════ -->
+<section class="wares" id="sec-wares">
+  <h2 class="sec-title"><svg class="glyph"><use href="#g-fan"/></svg> DEPARTMENTS OF THE LATTICE <svg class="glyph"><use href="#g-fan"/></svg></h2>
+  <p class="sec-note">prices are quoted in ᚴᛟ (knots). exchange rate unknowable.</p>
+
+  <div class="ware-grid" id="wareGrid">
+    <!-- cards injected by app.js so their order is never the same -->
+  </div>
+</section>
+
+<!-- ══════════════ MANIFESTO ══════════════ -->
+<section class="manifesto" id="sec-creed">
+  <h2 class="sec-title"><svg class="glyph"><use href="#g-cross"/></svg> THE FOLDED CREED</h2>
+  <div class="creed-cols">
+    <article class="creed">
+      <svg class="glyph glyph-lg"><use href="#g-cube"/></svg>
+      <h3>Axiom of the Tile</h3>
+      <p>A pattern that explains itself has failed. The Tessellarium repeats not to soothe you but to count you. Every hexagon you notice, notices back.</p>
+    </article>
+    <article class="creed">
+      <svg class="glyph glyph-lg"><use href="#g-wave"/></svg>
+      <h3>Axiom of the Current</h3>
+      <p>Flow is a superstition. Here, cause follows effect at a polite distance. Click nothing twice; the second click belongs to someone else.</p>
+    </article>
+    <article class="creed">
+      <svg class="glyph glyph-lg"><use href="#g-bind"/></svg>
+      <h3>Axiom of the Bind</h3>
+      <p>To log in is to be woven. To sign up is to be unwoven first. The bureau apologises for neither, and issues receipts for both.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ THE LEDGER (footer-ish) ══════════════ -->
+<footer class="ledger" id="sec-ledger">
+  <div class="ledger-row">
+    <span class="ledger-item" id="ledgerClock">—</span>
+    <span class="ledger-item">visitors woven today: <b id="wovenCount">؟</b></span>
+    <span class="ledger-item realcontrol" id="complaintsControl">file a complaint (it will be tessellated)</span>
+  </div>
+  <p class="ledger-fine">© a year that has not occurred · THE TESSELLARIUM · no rights, reserved or otherwise · scrolling constitutes consent to geometry</p>
+</footer>
+</main>
+
+<!-- ══════════════ MODALS ══════════════ -->
+<div class="modal-veil" id="modalVeil" hidden>
+
+  <!-- RITE OF RETURN (login) -->
+  <div class="modal" id="modal-login" hidden>
+    <header class="modal-head">
+      <svg class="glyph"><use href="#g-bind"/></svg>
+      <h3>RITE OF RETURN</h3>
+      <span class="realcontrol modal-close" data-close>abandon rite</span>
+    </header>
+    <p class="modal-note">state your name <em>backwards</em>. the lattice reads right-to-left.</p>
+    <label class="fld">
+      <span class="fld-label" id="loginNameLabel">true name (reversed)</span>
+      <input type="text" id="loginName" autocomplete="off" spellcheck="false"/>
+      <span class="fld-mirror" id="loginMirror">…as the lattice hears it: <b id="mirrorText">—</b></span>
+    </label>
+    <p class="modal-note">now trace your passphrase by touching five sigils. order matters. the order is not yours to know.</p>
+    <div class="sigil-pad" id="sigilPad"><!-- glyph buttons --></div>
+    <div class="sigil-trace" id="sigilTrace"></div>
+    <div class="modal-actions" id="loginActions">
+      <span class="notbutton" data-ornament>SUBMIT</span>
+      <span class="realcontrol" id="loginCommit">let the knot decide</span>
+    </div>
+  </div>
+
+  <!-- RITE OF BINDING (signup) -->
+  <div class="modal" id="modal-signup" hidden>
+    <header class="modal-head">
+      <svg class="glyph"><use href="#g-knot"/></svg>
+      <h3>RITE OF BINDING</h3>
+      <span class="realcontrol modal-close" data-close>refuse the weave</span>
+    </header>
+    <p class="modal-note">binding proceeds in <b>3</b> movements. they will not occur in order. progress is counted downward, as is proper.</p>
+    <div class="bind-progress"><span id="bindStep">Ⅲ</span> movements remain</div>
+    <div id="bindStage"><!-- steps injected in random order --></div>
+    <div class="modal-actions">
+      <span class="realcontrol" id="bindNext">proceed regardless</span>
+    </div>
+  </div>
+
+  <!-- THE ORACLE -->
+  <div class="modal" id="modal-oracle" hidden>
+    <header class="modal-head">
+      <svg class="glyph"><use href="#g-star"/></svg>
+      <h3>THE ORACLE OF TILES</h3>
+      <span class="realcontrol modal-close" data-close>stop listening</span>
+    </header>
+    <p class="oracle-text" id="oracleText">…</p>
+    <div class="modal-actions">
+      <span class="realcontrol" id="oracleAgain">ask it nothing again</span>
+    </div>
+  </div>
+
+  <!-- THE VOID / complaints -->
+  <div class="modal" id="modal-void" hidden>
+    <header class="modal-head">
+      <svg class="glyph"><use href="#g-doubt"/></svg>
+      <h3>DEPARTMENT OF COMPLAINTS &amp; TESSELLATION</h3>
+      <span class="realcontrol modal-close" data-close>withdraw grievance</span>
+    </header>
+    <p class="modal-note">type your complaint. it will be converted to ornament in real time.</p>
+    <textarea id="voidInput" rows="3" spellcheck="false" placeholder="I demand…"></textarea>
+    <div class="void-output" id="voidOutput"></div>
+  </div>
+
+</div>
+
+<!-- toast rail -->
+<div class="toast-rail" id="toastRail"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
