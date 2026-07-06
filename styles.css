@@ -428,20 +428,75 @@ body {
 }
 .complaint-roast {
   margin-top: 1rem;
-  padding: .9em 1em;
-  border: 2.5px solid var(--a);
-  background: color-mix(in srgb, var(--a) 12%, var(--bg));
-  font-family: var(--font-display);
-  font-size: .95rem;
-  letter-spacing: .08em;
-  line-height: 1.55;
-  text-align: center;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   min-height: 3.2em;
   color: var(--ink);
 }
 .complaint-roast:empty { display: none; }
+.complaint-roast .roast-shape {
+  border-color: var(--a);
+  background: color-mix(in srgb, var(--a) 12%, var(--bg));
+  box-shadow: 4px 4px 0 var(--a);
+}
+.complaint-roast .roast-text {
+  font-family: var(--font-display);
+  font-size: .95rem;
+  letter-spacing: .04em;
+  line-height: 1.55;
+}
 
-/* ── flee-close (the exit that isn't) ───────────────────── */
+/* ── roast popups ───────────────────────────────────────── */
+.roast-field {
+  position: fixed; inset: 0;
+  z-index: 160;
+  pointer-events: none;
+  overflow: hidden;
+}
+.roast-pop {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: rotate(var(--r0, 0deg));
+  will-change: transform, opacity;
+  animation: roastpop 3.8s ease forwards;
+}
+.roast-shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--card);
+  border: 2.5px solid var(--line);
+  box-shadow: 6px 6px 0 var(--a);
+}
+.roast-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-display);
+  font-size: .82rem;
+  letter-spacing: .03em;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+  word-break: break-word;
+  hyphens: auto;
+}
+.roast-pop.idle .roast-shape { border-color: var(--c); box-shadow: 6px 6px 0 var(--c); }
+.roast-pop.move .roast-shape { border-color: var(--b); box-shadow: 6px 6px 0 var(--b); }
+.roast-pop.key .roast-shape { border-color: var(--d); box-shadow: 6px 6px 0 var(--d); }
+.roast-pop.close .roast-shape { border-color: var(--a); }
+.roast-pop.close .roast-text { font-size: .88rem; }
+@keyframes roastpop {
+  0% { opacity: 0; transform: rotate(var(--r0, 0deg)) scale(.3); }
+  6%, 78% { opacity: 1; transform: rotate(var(--r0, 0deg)) scale(1); }
+  100% { opacity: 0; transform: rotate(calc(var(--r0, 0deg) + 10deg)) scale(.75) translateY(-24px); }
+}
 .flee-close {
   position: fixed;
   z-index: 180;
@@ -461,38 +516,6 @@ body {
 }
 .flee-close:hover { filter: brightness(1.15); }
 .flee-close.fleeing { transform: rotate(720deg) scale(.6); }
-
-/* ── roast popups ───────────────────────────────────────── */
-.roast-field {
-  position: fixed; inset: 0;
-  z-index: 160;
-  pointer-events: none;
-  overflow: hidden;
-}
-.roast-pop {
-  position: fixed;
-  max-width: min(280px, 72vw);
-  padding: .65em .95em;
-  font-family: var(--font-display);
-  font-size: .82rem;
-  letter-spacing: .06em;
-  line-height: 1.45;
-  border: 2.5px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 6px 6px 0 var(--a);
-  animation: roastpop 3.8s ease forwards;
-  pointer-events: none;
-}
-.roast-pop.idle { border-color: var(--c); box-shadow: 6px 6px 0 var(--c); }
-.roast-pop.move { border-color: var(--b); }
-.roast-pop.key { border-color: var(--d); transform: rotate(-3deg); }
-.roast-pop.close { border-color: var(--a); font-size: .9rem; }
-@keyframes roastpop {
-  0% { opacity: 0; transform: scale(.4) rotate(-8deg); }
-  6%, 78% { opacity: 1; transform: scale(1) rotate(var(--r, -2deg)); }
-  100% { opacity: 0; transform: scale(.85) translateY(-30px) rotate(12deg); }
-}
 
 /* ── toasts ─────────────────────────────────────────────── */
 .toast-rail {

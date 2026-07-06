@@ -46,101 +46,99 @@ function toast(msg) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   ROAST ENGINE — the bureau has opinions about you
+   ROAST ENGINE — simple Hinglish, random shapes every time
    ═══════════════════════════════════════════════════════════ */
 const ROAST_MOVE = [
-  'oh look, the cursor moved. groundbreaking. truly.',
-  'your mouse has the confidence of someone who peaked in a loading screen.',
-  'every pixel you cross was happier before you arrived.',
-  'that hand motion? unemployed energy.',
-  'the lattice felt that wiggle and filed it under "disappointing".',
-  'you scroll like you read terms of service: desperately, and without comprehension.',
-  'your pointer trajectory screams "I opened the wrong tab and refuse to admit it".',
-  'somewhere a hexagon winced.',
-  'keep wandering. the website is not lost — you are.',
-  'your cursor speed suggests panic dressed as curiosity.',
-  'even your mouse has commitment issues.',
-  'that movement was unnecessary. like most of your decisions today.',
-  'the bureau notes: visitor exhibits "lost puppy in a museum" behaviour.',
-  'you are not exploring. you are loitering with extra steps.',
-  'your aim is bad and the website can tell.',
+  'abe mouse ghuma raha hai, kaam nahi karta kya?',
+  'cursor move ho raha hai, dimag nahi',
+  'idhar udhar ghoom rahe ho, lost ho kya?',
+  'haath chal raha hai, talent nahi',
+  'mouse ko bhi tumse pareshaani hai',
+  'bas ghumate raho, kuch achieve nahi hoga',
+  'itna move karoge toh battery khatam, IQ bhi',
+  'kahan ja rahe ho bhai, yahi ruk jao',
+  'mouse move = time waste, classic you',
+  'ghoom rahe ho jaise mall mein free entry mil gayi ho',
+  'pointer hil raha hai par soch nahi rahi',
+  'slow move kar rahe ho, jaise net 2G pe ho',
+  'mouse ko pakdo, dignity chhod do',
+  'itni speed mein kahan bhaag rahe ho, kuch milne wala nahi',
 ];
 const ROAST_IDLE = [
-  'hello? did you die? the tiles are bored.',
-  'still here? unfortunately for both of us.',
-  'your inactivity is the most interesting thing about you.',
-  'not moving? bold strategy. still losing.',
-  'the silence is louder than your personality.',
-  'are you thinking or just buffering? hard to tell.',
-  'even the ornaments have more life than you right now.',
-  'the bureau has started a pool on whether you fell asleep.',
-  'do something. anything. disappoint us actively.',
-  'your mouse is on strike. we respect it more than you.',
-  'staring won\'t help. neither will you, apparently.',
-  'this is awkward. for you. we\'re fine.',
-  'the website misses literally anyone else.',
-  'idle hands, idle brain, idle visitor. checks out.',
-  'you\'ve been still so long the grout is gossiping about you.',
+  'kya hua? so gaye kya?',
+  'mouse nahi hila rahe, shayad soch bhi nahi rahe',
+  'itna shaant kyun ho? kuch bol do',
+  'idle ho tum, literally',
+  'kuch karo yaar, bore ho rahe hain',
+  'arey buddhu, mouse hilao',
+  'so jaoge kya yahi pe?',
+  'time pass kar rahe ho na? dikh raha hai',
+  'khamoshi mein bhi cringe ho tum',
+  'brain loading ho raha hai ya band hai?',
+  'ruk kyun gaye? dar gaye kya?',
+  'mouse so gaya, tum bhi so jao',
+  'kuch toh karo, warna hum bore ho jayenge',
+  'itna wait? doctor ke clinic mein bhi itna nahi',
 ];
 const ROAST_KEY = [
-  'keyboard warrior detected. zero damage dealt.',
-  'that key did not deserve your finger.',
-  'typing? in THIS economy of attention? brave and stupid.',
-  'your keystrokes sound like indecision.',
-  'ctrl yourself. you clearly cannot.',
-  'every key you press is a small apology to the universe.',
-  'the lattice heard that tap and sighed.',
-  'you type like you argue online: loudly, pointlessly.',
-  'that shortcut won\'t save you. nothing will.',
-  'backspace won\'t erase your choices. only your typos.',
-  'your keyboard is filing a harassment complaint against you.',
-  'another key, another regret entering the chat.',
-  'f5 won\'t fix you. refresh your life instead.',
-  'escape is not an option. we checked.',
-  'tab tab tab — still lost. iconic.',
+  'key dabao mat, dimag kharaab ho jayega',
+  'type kar rahe ho, par kuch samajh nahi aa raha',
+  'keyboard ko chhod do, bechara',
+  'itni typing? WhatsApp pe nahi ho yahan',
+  'backspace dabao, poora page delete nahi hoga',
+  'ctrl+z se life fix nahi hoti bhai',
+  'key press karke hero mat bano',
+  'typing fast ≠ smart, yaad rakhna',
+  'har key pe regret badh raha hai',
+  'keyboard bore ho gaya tumse',
+  'key dabate ho jaise koi sun raha ho',
+  'space bar ko itna kyun maarte ho?',
+  'enter dabaya? kuch hua? nahi na',
+  'shortcut try kar rahe ho? ha ha cute',
 ];
 const ROAST_CLOSE = [
-  'NO. you don\'t get to leave.',
-  'the exit is decorative. like your effort.',
-  'tried to close? the audacity. the delusion.',
-  'leaving? this isn\'t a hotel. it\'s a trap. you knew.',
-  'the ✕ fled because it has standards.',
-  'close button says: absolutely not, you drama goblin.',
-  'you may exit when you have done something useful. so, never.',
-  'alt+f4 is crying in the corner. too scared of you.',
-  'the door is not real. your commitment issues are.',
-  'run away. the button runs faster. pathetic.',
-  'departure denied. file a complaint. oh wait — you will be roasted.',
-  'the bureau does not release visitors. only converts them to tile.',
+  'nikalna hai? sapna dekho',
+  'close mat karo, abhi toh shuru hua hai',
+  'bhag nahi sakte, rules hai',
+  'exit button tumse zyada smart hai',
+  'jaoge nahi, accept karo',
+  'alt+f4 se kuch nahi hoga, pagle',
+  'tab band? ha ha, funny joke',
+  'ruk jao, kahan ja rahe ho',
+  'close button bhaag gaya tumse',
+  'niklo mat warna aur roast hoga',
+  'exit nahi milega, ro lo',
+  'jaane do button ko, wo tumse behtar hai',
+  'band mat karo, abhi maza aana shuru hua hai',
 ];
 const ROAST_COMPLAINT = [
-  'a complaint? from YOU? the audacity is tessellated.',
-  'your grievance has been laughed at and filed under L for "lol".',
-  'we read your complaint. then we read it to the hexagons. they howled.',
-  'your problem is noted. your personality is the cause.',
-  'complaint received. verdict: get a grip and a hobby.',
-  'the department has ruled: you are the complaint.',
-  'your whining has been converted to ornament. it looks better now.',
-  'grievance denied. the lattice finds you tiresome.',
-  'you came to a chaos website and expected sympathy? adorable.',
-  'your complaint was shorter than your attention span. fitting.',
-  'we forwarded this to the oracle. it laughed for three knots.',
-  'filed under: visitor mistakes their feelings for our problem.',
-  'your text is weak. your cursor aim is weaker. the bureau is unimpressed.',
-  'complaint tessellated into a pattern called "cope harder".',
-  'the grout has rejected your grievance on aesthetic grounds.',
+  'complaint? tumhari aukaat mein nahi',
+  'shikayat likh rahe ho, khud problem ho',
+  'complaint reject, tum faltu ho',
+  'kyun complain kar rahe ho? khud ko dekho',
+  'shikayat padhi, hasi aa gayi',
+  'tum ho asli complaint',
+  'complaint fail ho gayi, jaise tum',
+  'itna rote ho, paani ki bottle lao',
+  'grievance? more like timepass',
+  'complaint delete — tum bhi delete ho jao',
+  'shikayat sunke tiles bhi has diye',
+  'complaint desk band, tum jaao',
+  'tumhari complaint = bakwaas, officially',
 ];
 const ROAST_COMPLAINT_TYPED = [
-  'every letter makes you sound more entitled.',
-  'keep typing. the void is not listening, but it is judging.',
-  'that word choice? unemployed poetry.',
-  'you spell "complaint" like someone who causes them.',
-  'the more you write, the worse it gets. statistically proven.',
-  'your caps lock energy is showing. nobody is impressed.',
-  'even the runes are embarrassed for you.',
-  'delete your grievance. keep your dignity. you have neither.',
-  'the textarea is begging for mercy.',
-  'this complaint has the depth of a puddle. a shallow puddle.',
+  'aur likho, aur bakwaas',
+  'har letter se cringe badh raha hai',
+  'type karte jao, koi padhega nahi',
+  'itna likhoge toh bore ho jayenge',
+  'shabd galat hain, tum bhi',
+  'complaint lambi ho rahi hai, dimag chota hai',
+  'likh liya? ab ro lo',
+  'textarea bhi thak gaya',
+  'aur ek line? please nahi',
+  'typing skill 0/10',
+  'likh rahe ho jaise koi Nobel milega',
+  'itna gussa? chai piyo',
 ];
 
 let lastRoastAt = 0;
@@ -148,20 +146,134 @@ let lastMouseAt = Date.now();
 let mouseX = innerWidth / 2;
 let mouseY = innerHeight / 2;
 let roastThrottle = { move: 0, key: 0, idle: 0 };
+let lastShapeSig = '';
+
+/* ── readable shape builders (wide flat areas, no pinched centers) ── */
+
+function randomSoftBlob() {
+  const r = () => 38 + rnd(22);
+  return `${r()}% ${r()}% ${r()}% ${r()}% / ${r()}% ${r()}% ${r()}% ${r()}%`;
+}
+
+function randomRoundedRect() {
+  const a = 14 + rnd(28);
+  const b = 14 + rnd(28);
+  const c = 14 + rnd(28);
+  const d = 14 + rnd(28);
+  return `${a}px ${b}px ${c}px ${d}px`;
+}
+
+function randomChamfer() {
+  const c = 10 + rnd(12);
+  return `polygon(
+    ${c}% 0%, ${100 - c}% 0%,
+    100% ${c}%, 100% ${100 - c}%,
+    ${100 - c}% 100%, ${c}% 100%,
+    0% ${100 - c}%, 0% ${c}%
+  )`;
+}
+
+function randomSoftHex() {
+  const inset = 14 + rnd(14);
+  return `polygon(
+    ${inset}% 0%, ${100 - inset}% 0%,
+    100% 50%,
+    ${100 - inset}% 100%, ${inset}% 100%,
+    0% 50%
+  )`;
+}
+
+function randomEllipse() {
+  const rx = 48 + rnd(4);
+  const ry = 42 + rnd(10);
+  return `ellipse(${rx}% ${ry}% at 50% 50%)`;
+}
+
+function randomPill() {
+  return { mode: 'pill' };
+}
+
+function randomSpeechBubble() {
+  const side = rnd(4);
+  const bumps = [
+    `polygon(2% 4%, 98% 4%, 98% 78%, 56% 78%, 50% 96%, 44% 78%, 2% 78%)`,
+    `polygon(2% 4%, 98% 4%, 98% 78%, 98% 78%, 2% 78%, 2% 56%, 4% 50%, 2% 44%)`,
+    `polygon(4% 2%, 96% 2%, 96% 96%, 4% 96%, 4% 58%, 2% 50%, 4% 42%)`,
+    `polygon(4% 4%, 96% 4%, 96% 96%, 4% 96%)`,
+  ];
+  return bumps[side];
+}
+
+function randomTag() {
+  const cut = 10 + rnd(10);
+  return `polygon(
+    0% 0%, ${100 - cut}% 0%, 100% ${cut}%, 100% 100%, 0% 100%
+  )`;
+}
+
+const READABLE_SHAPES = [
+  () => ({ mode: 'blob', borderRadius: randomSoftBlob() }),
+  () => ({ mode: 'round', borderRadius: randomRoundedRect() }),
+  () => ({ mode: 'clip', clipPath: randomChamfer() }),
+  () => ({ mode: 'clip', clipPath: randomSoftHex() }),
+  () => ({ mode: 'clip', clipPath: randomEllipse() }),
+  () => randomPill(),
+  () => ({ mode: 'clip', clipPath: randomSpeechBubble() }),
+  () => ({ mode: 'clip', clipPath: randomTag() }),
+];
+
+function applyRandomShape(shapeEl, textEl) {
+  let spec = pick(READABLE_SHAPES)();
+  let sig = JSON.stringify(spec);
+  if (sig === lastShapeSig) spec = pick(READABLE_SHAPES)();
+  lastShapeSig = JSON.stringify(spec);
+
+  shapeEl.style.borderRadius = '0';
+  shapeEl.style.clipPath = 'none';
+
+  if (spec.mode === 'pill') {
+    shapeEl.style.borderRadius = '999px';
+  } else if (spec.mode === 'blob' || spec.mode === 'round') {
+    shapeEl.style.borderRadius = spec.borderRadius;
+  } else if (spec.mode === 'clip') {
+    shapeEl.style.clipPath = spec.clipPath;
+    shapeEl.style.borderRadius = chance(0.4) ? randomRoundedRect() : '0';
+  }
+
+  const len = textEl.textContent.length;
+  const padY = 0.85 + (len > 50 ? 0.25 : 0);
+  const padX = 1.1 + (len > 50 ? 0.3 : 0);
+  textEl.style.padding = `${padY}em ${padX}em`;
+  textEl.style.maxWidth = `${Math.min(300, Math.max(160, len * 5.5))}px`;
+}
 
 function roast(msg, kind = 'move', atX, atY) {
   const field = $('#roastField');
   const pop = document.createElement('div');
   pop.className = `roast-pop ${kind}`;
-  pop.textContent = msg;
-  pop.style.setProperty('--r', `${rnd(24) - 12}deg`);
 
-  const x = atX ?? rnd(innerWidth - 200);
-  const y = atY ?? rnd(innerHeight - 80);
-  pop.style.left = `${Math.max(8, Math.min(x, innerWidth - 220))}px`;
-  pop.style.top = `${Math.max(8, Math.min(y, innerHeight - 60))}px`;
+  const shape = document.createElement('div');
+  shape.className = 'roast-shape';
+  const text = document.createElement('span');
+  text.className = 'roast-text';
+  text.textContent = msg;
+
+  pop.appendChild(shape);
+  pop.appendChild(text);
+  applyRandomShape(shape, text);
+
+  const rot = rnd(24) - 12;
+  pop.style.setProperty('--r0', `${rot}deg`);
 
   field.appendChild(pop);
+
+  const w = pop.offsetWidth;
+  const h = pop.offsetHeight;
+  const x = atX ?? rnd(Math.max(8, innerWidth - w - 16));
+  const y = atY ?? rnd(Math.max(8, innerHeight - h - 16));
+  pop.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8))}px`;
+  pop.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+
   setTimeout(() => pop.remove(), 4000);
   lastRoastAt = Date.now();
 }
@@ -222,7 +334,7 @@ fleeBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   placeFleeBtn(rnd(innerWidth - 60), rnd(innerHeight - 60));
   roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
-  toast('exit denied. the ✕ has sprinted to another corner');
+  toast('exit nahi milega bhai, ✕ bhaag gaya');
   document.body.classList.add('tilted');
   setTimeout(() => document.body.classList.remove('tilted'), 1800);
 });
@@ -238,13 +350,13 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
     placeFleeBtn(rnd(innerWidth - 60), rnd(innerHeight - 60));
-    toast('alt+f4 intercepted. nice try, escape artist');
+    toast('alt+f4 pakda gaya, nice try');
     return;
   }
   if (e.key === 'w' && (e.ctrlKey || e.metaKey)) {
     e.preventDefault();
     roast(pick(ROAST_CLOSE), 'close', mouseX, mouseY);
-    toast('this tab is woven into the lattice. ctrl+w rejected');
+    toast('ctrl+w kaam nahi karega, ruk jao');
     return;
   }
   roastIfReady(ROAST_KEY, 'key', 1100);
@@ -582,42 +694,46 @@ $('#oracleAgain').addEventListener('click', speakOracle);
 /* ── DEPARTMENT OF COMPLAINTS: text becomes ornament + roasts you ── */
 const complaintRoastEl = $('#complaintRoast');
 function roastComplaint(msg) {
-  complaintRoastEl.textContent = msg;
+  complaintRoastEl.innerHTML = '<div class="roast-shape"></div><span class="roast-text"></span>';
+  const shape = $('.roast-shape', complaintRoastEl);
+  const text = $('.roast-text', complaintRoastEl);
+  text.textContent = msg;
+  applyRandomShape(shape, text);
   roast(msg, 'idle', innerWidth / 2 - 100, innerHeight / 2);
 }
 
 $('#complaintsControl').addEventListener('click', () => {
   openModal('modal-void');
-  roastComplaint('oh, a complainer. how original. the queue starts behind your ego.');
+  roastComplaint('arey shikayat? pehle khud ko dekho bhai');
 });
 
 $('#voidInput').addEventListener('input', (e) => {
   const val = e.target.value;
   $('#voidOutput').textContent = toRunes(val);
   if (val.length === 1) {
-    roastComplaint('it begins. your whining. the tiles are already tired.');
+    roastComplaint('shuru ho gaye? likh likh ke bore mat karo');
   } else if (val.length > 0 && val.length % 5 === 0) {
     roastComplaint(pick(ROAST_COMPLAINT_TYPED));
   } else if (val.length > 0 && val.length % 17 === 0) {
-    roastComplaint('your grievance has symmetry now. so does your nonsense.');
+    roastComplaint('itna lamba likhoge toh koi padhega nahi, pakka');
   }
 });
 
 $('#voidSubmit').addEventListener('click', () => {
   const val = $('#voidInput').value.trim();
   if (!val) {
-    roastComplaint('you opened the complaints desk and brought NOTHING? peak performance.');
-    toast('empty complaint filed. you have been fined one dignity');
+    roastComplaint('kuch likha hi nahi? time pass karne aaye ho kya?');
+    toast('khali complaint? sharam karo thoda');
     return;
   }
   const verdict = pick(ROAST_COMPLAINT);
   roastComplaint(verdict);
   toast(verdict);
   $('#voidInput').value = '';
-  $('#voidOutput').textContent = toRunes('rejected');
+  $('#voidOutput').textContent = toRunes('reject');
   if (chance(0.4)) {
     document.body.classList.toggle('mirrored');
-    toast('your complaint flipped the building. deserved');
+    toast('complaint sunke site ulat gayi, tumhari galti hai');
   }
 });
 
